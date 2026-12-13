@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>.frame{width:1000px;height:560px;padding:36px 44px}h2{font:700 26px Inter;letter-spacing:-.02em;margin:10px 0 4px}p{font:400 15px Inter;color:var(--text-secondary)}
+svg{position:absolute;left:44px;top:120px}text{font-family:'JetBrains Mono';fill:var(--text-secondary);font-size:13px}</style></head><body><div class="frame">
+<div class="eyebrow">Fig. 2 · measured</div><h2 id="h"></h2><p id="sub"></p><svg id="s" width="912" height="400"></svg></div>
+<script>
+const s=D.series, n=s.length, mx=Math.ceil(Math.max(...s)/100)*100, X=i=>50+i/(n-1)*850, Y=v=>330-v/mx*300;
+document.getElementById('h').textContent=`All ${n} frames of the 6 s clip: median ${D.fr.median} ms, ${D.fr.min} to ${D.fr.max} ms`;
+document.getElementById('sub').textContent=`Earth.render() time per frame along the real camera curve; total ${D.fr.total_s} s for ${n} frames`;
+let h='';for(let g=0;g<=mx;g+=100)h+=`<line x1="50" x2="900" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--grid)"/><text x="40" y="${Y(g)+4}" text-anchor="end">${g}</text>`;
+h+=`<path d="${s.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="var(--opus)" stroke-width="2"/>`;
+const t0=Math.round(2*24), tt=Math.round(D.text_at*24);
+h+=`<line x1="${X(t0)}" x2="${X(t0)}" y1="20" y2="330" stroke="var(--sonnet)" stroke-dasharray="4 4"/><text x="${X(t0)+6}" y="34" style="fill:var(--sonnet)">zoom starts 2.0 s</text>`;
+h+=`<line x1="${X(tt)}" x2="${X(tt)}" y1="20" y2="330" stroke="var(--haiku)" stroke-dasharray="4 4"/><text x="${X(tt)-6}" y="34" text-anchor="end" style="fill:var(--haiku)">label on ${D.text_at.toFixed(1)} s</text>`;
+for(let t=0;t<=6;t++)h+=`<text x="${X(Math.min(t*24,n-1))}" y="356" text-anchor="middle">${t} s</text>`;
+h+=`<text x="50" y="386">ms per frame (y) over clip time (x)</text>`;document.getElementById('s').innerHTML=h;
+</script></body></html>

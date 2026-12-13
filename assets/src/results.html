@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>.frame{width:1280px;height:420px;padding:36px 48px}h2{font:700 28px Inter;letter-spacing:-.02em;margin:10px 0 4px}p{font:400 15px Inter;color:var(--text-secondary)}
+.g{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}.g img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.t{font:600 15px 'JetBrains Mono';margin-top:10px}.t small{display:block;font:400 12px 'JetBrains Mono';color:var(--text-secondary);margin-top:3px}
+.arrow{height:3px;margin-top:26px;border-radius:2px;background:linear-gradient(90deg,var(--opus),var(--haiku),var(--sonnet))}.a2{display:flex;justify-content:space-between;font:400 12px 'JetBrains Mono';color:var(--text-secondary);margin-top:8px}</style></head><body><div class="frame">
+<div class="eyebrow">What one 6 s clip looks like · real frames from out/reykjavik.mp4</div><h2>From the whole globe to 65 km above Reykjavik, then the label snaps on</h2>
+<p>Five frames of the rendered video. Altitudes come from the camera curve in globe_card.py (alt_curve).</p>
+<div class="g" id="g"></div><div class="arrow"></div><div class="a2"><span>small globe, stars, atmosphere rim</span><span>pin fades in between 20,000 and 2,600 km</span><span>Sentinel-2 close-up, label on</span></div></div>
+<script>
+let h='';D.strip.forEach(s=>{h+=`<div><img src="${s.img}"><div class="t">${s.t.toFixed(2)} s<small>${s.alt}</small></div></div>`});document.getElementById('g').innerHTML=h;
+</script></body></html>

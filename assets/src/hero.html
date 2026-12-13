@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:60px 72px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+h1{font:800 60px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--opus),var(--haiku));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:540px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.stat{padding:22px 22px 24px;position:relative}
+.stat img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+.badge{position:absolute;top:34px;right:34px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.big{font:700 54px/1 'JetBrains Mono';letter-spacing:-.04em;margin:18px 0 6px}.lbl{font:500 17px/1.4 Inter}.note{font:400 13px/1.5 Inter;color:var(--text-secondary);margin-top:4px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">python globe_card.py · globe-card</div>
+  <h1>A globe that<br>zooms in on<br><em>any place</em>.</h1>
+  <p class="sub">Globe, satellite zoom, pin and a two-line label card, rendered as a 1080p video with numpy and OpenCV. No GPU, no game engine.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>NASA Blue Marble</span>
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>Sentinel-2 <small>10 m</small></span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>CPU only</span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <img src="reykjavik_final.jpg">
+  <div class="big" id="big"></div>
+  <div class="lbl" id="lbl"></div>
+  <div class="note" id="note"></div>
+</div>
+</div>
+<script>
+const p=D.places.reykjavik;
+document.getElementById('big').textContent=p.render_wall_s+' s';
+document.getElementById('lbl').textContent=`to render this ${p.sec} s, ${p.frames}-frame 1080p clip`;
+document.getElementById('note').textContent=`${D.cpu.replace(/\s+/g,' ')} · ${p.mp4_mb} MB mp4 · Reykjavik, ${D.date}`;
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>.frame{width:1000px;height:560px;padding:36px 44px}h2{font:700 26px Inter;letter-spacing:-.02em;margin:10px 0 4px}p{font:400 15px Inter;color:var(--text-secondary)}
+svg{position:absolute;left:44px;top:120px}text{font-family:'JetBrains Mono';fill:var(--text-secondary);font-size:13px}.v{fill:var(--text-primary);font-weight:500}</style></head><body><div class="frame">
+<div class="eyebrow">Fig. 1 · measured</div><h2 id="h"></h2><p id="sub"></p>
+<svg id="s" width="912" height="430"></svg></div>
+<script>
+const by=D.by_altitude_ms, ks=Object.keys(by), vs=ks.map(k=>by[k]), mx=Math.max(...vs), bw=912/ks.length;
+document.getElementById('sub').textContent=`median of 5 Earth.render() calls per altitude · ${D.cpu} · ${D.cores} threads`;
+document.getElementById('h').textContent=`One 1080p frame: ${Math.min(...vs)} to ${mx} ms, rising as the close-up plate blends in`;
+let h='';
+ks.forEach((k,i)=>{const v=by[k],bh=v/mx*290,x=i*bw+8,y=330-bh,alt=+k;
+ const col=alt>D.sw_region?'var(--opus)':alt>D.sw_mid?'var(--haiku)':'var(--sonnet)';
+ h+=`<rect x="${x}" y="${y}" width="${bw-16}" height="${bh}" rx="4" fill="${col}"/><text class="v" x="${x+(bw-16)/2}" y="${y-8}" text-anchor="middle">${v}</text>`;
+ const lbl=alt>=1e6?(alt/1e6).toPrecision(3)+' Mm':(alt/1e3).toFixed(0)+' km';
+ h+=`<text x="${x+(bw-16)/2}" y="352" text-anchor="middle">${lbl}</text>`;});
+h+=`<text x="0" y="384">x: camera altitude (Mm = 1,000 km) · y label: ms per frame</text>`;
+h+=`<text x="0" y="414"><tspan style="fill:var(--opus)">■</tspan> world plate only   <tspan style="fill:var(--haiku)">■</tspan> + region plate (below ~${(D.sw_region/1e6).toFixed(1)} Mm)   <tspan style="fill:var(--sonnet)">■</tspan> + Sentinel-2 close-up (below ~${Math.round(D.sw_mid/1e3)} km)</text>`;
+document.getElementById('s').innerHTML=h;
+</script></body></html>
