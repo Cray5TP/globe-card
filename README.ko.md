@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="렌더링된 레이캬비크 클립 GIF" width="70%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 레이캬비크를 점으로 찍은 평평한 Blue Marble 세계 지도, 처음에 가진 자료예요. 오른쪽은 같은 장소로 `globe_card.py`가 그린 클립의 마지막 프레임이에요(`assets/src/`에 저장된 것이고, 새로 렌더하면 위성 이미지를 먼저 내려받아요). `python analysis/before_after.py`로 만들었어요.
+
 ## 🤔 왜 만들었나요
 
 다큐, 설명 영상, 지도형 쇼츠에는 늘 같은 장면이 필요해요. "우주에서 이 장소로 카메라가 내려오고, 핀이 꽂히고, 이름이 뜨는" 장면이에요. 3D 툴이나 게임 엔진으로 만들 수도 있지만, 스크립트 하나로 1분 남짓에 뽑을 수도 있어요. `globe-card`는 픽셀마다 실제 구에 광선을 쏘고, 고도에 따라 NASA Blue Marble과 Sentinel-2 사진을 샘플링한 뒤 세 해상도 단계를 섞어서 줌이 끊기지 않게 해요.

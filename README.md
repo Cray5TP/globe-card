@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="The rendered Reykjavik clip as a GIF" width="70%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: a flat Blue Marble world map with Reykjavik marked, what you have to start with. Right: the last frame of the clip `globe_card.py` renders for the same place (saved in `assets/src/`; a fresh render downloads the satellite plates first). Made with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 Documentaries, explainers and map-style shorts keep needing the same shot: "the camera drops from space onto this place, a pin lands, the name appears". You can build it in a 3D tool or a game engine, or you can render it in about a minute with a script. `globe-card` casts a ray per pixel at a real sphere, samples NASA Blue Marble and Sentinel-2 imagery by altitude, and cross-fades the three resolution levels so the zoom has no visible jumps.
