@@ -25,6 +25,10 @@
 
 <p align="center"><img src="assets/demo.gif" alt="The rendered Reykjavik clip as a GIF" width="70%"></p>
 
+## 🌱 New here?
+
+You have seen the opening shot in documentaries and map videos: the camera starts in space, swoops down onto the Earth, a pin drops on a city and its name appears. globe-card makes that shot for you from just a latitude and longitude, with one command and without a 3D program or a graphics card. It takes real NASA and European satellite pictures and blends them so the zoom looks smooth. It suits video makers, teachers and anyone making explainers. The headline **84 s** is how long your computer takes to produce a 6-second video clip of that shot: about 14 seconds of work for each second of video.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -84,6 +88,8 @@ Everything below was measured on one PC on 2026-12-14: AMD Ryzen 9 7950X3D (16 c
 <td><img src="assets/fig4.png" alt="Fig. 4 other place, other script"><br><sub><b>Fig. 4</b> Output frames for Nairobi (Latin label) and Reykjavik (Hangul label).</sub></td>
 </tr></table>
 
+**What good vs. bad looks like:** for every time here, lower is better. A video that renders in about a minute and a half is easy to redo; if it took an hour you would hesitate to tweak anything. The per-frame time (about 200 to 400 ms) tells you where the time goes: frames with close-up satellite pictures cost about twice as much. Download time depends mostly on your internet, and it happens once per place. For file size, 12 MB for 6 seconds is high quality; lower quality would be smaller.
+
 ## ⚙️ How it works
 
 1. **Plates** (`plates.py`). For the target it downloads a 3,200 km wide Blue Marble tile from NASA GIBS and a 140 km wide Sentinel-2 true-colour mosaic from AWS Earth Search (cloud cover under 30%, the day with the most tiles wins to minimise seams).
@@ -106,6 +112,34 @@ Everything below was measured on one PC on 2026-12-14: AMD Ryzen 9 7950X3D (16 c
 - Sentinel-2 mosaics can show seams or cloud patches, and some places have no tile under 30% cloud (the run then stops with an error). Nothing above about 65° latitude was tested; the Mercator plates stretch towards the poles.
 - Plate loading is slow (26 s here for two 6144x6144 images); I did not profile memory.
 - The Sentinel-2 imagery needs attribution: put "Contains modified Copernicus Sentinel data 2026" (the year is in `out.json`) in your video. See [CREDITS.md](CREDITS.md).
+
+## 📖 Words used here
+
+- **Latitude / longitude**: the two numbers that name any spot on Earth, how far north-south and east-west it is.
+- **Location card**: the short opening clip with a globe, a zoom, a pin and a place name.
+- **1080p / 1920x1080 / 144 frames / fps**: video size in dots (pixels), and a frame is one still picture in the video. At 24 fps, 6 seconds is 144 frames.
+- **mp4 / x264 / CRF 13 / yuv420p / ffmpeg**: mp4 is a common video file. x264 is the squeezing method, CRF is its quality dial (lower means better quality and a bigger file), yuv420p is a colour format nearly every player understands, and ffmpeg is the free program that does the encoding.
+- **Encode / PATH**: turning pictures into a video file; PATH is the list of places the computer looks for programs.
+- **CPU / GPU**: the computer's main processor and its graphics card. This tool needs only the CPU.
+- **numpy / OpenCV**: Python libraries for fast number arrays and image handling.
+- **Renderer / render**: the part that draws each frame, and the act of drawing.
+- **Ray / ray-sphere intersection**: for each pixel the program shoots an imaginary straight line from the camera and works out where it hits the Earth, a perfect ball.
+- **float64**: a very precise way of storing numbers, needed so a zoom down to 65 km stays accurate.
+- **Blue Marble (NASA)**: a famous picture of the whole Earth in true colour, from NASA.
+- **Sentinel-2 / Copernicus / AWS Earth Search**: a European satellite that photographs the land in detail, and the cloud service the pictures are downloaded from. Its pictures need an attribution line.
+- **NASA GIBS**: NASA's online service for satellite map tiles.
+- **Plate**: one of the satellite pictures at one level of detail (world, region, close-up).
+- **Cross-fade / log-footprint**: gently blending one picture into the next as you zoom, timed by how big one pixel is on the ground, on a log scale.
+- **Mosaic / seam / cloud cover**: a picture stitched from many photos; the lines where they join; and the share of the sky hidden by clouds.
+- **Moire**: ugly wavy patterns that appear when a detailed picture is shrunk badly.
+- **Mercator**: the common flat map style that stretches areas near the poles.
+- **Sprite / pin**: a small image, here the map pin, drawn on top of each frame.
+- **PCHIP**: a way of drawing a smooth curve through chosen points without overshooting; used for the zoom speed.
+- **Median**: the middle value of the frames or runs.
+- **Cache**: a folder where downloads are kept so they are not fetched again.
+- **Latin / Hangul / CJK font**: scripts such as English and Korean, and the typeface used for the label.
+- **Contact sheet**: one picture with small thumbnails of many frames.
+- **pytest**: a Python testing tool.
 
 ## ⭐ If this helped
 
