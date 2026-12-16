@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="어디든 확대해서 내려가는 지구본. 6초 1080p 클립을 CPU로 84초에 렌더링 (실측)" width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="어디든 확대해서 내려가는 지구본. 6초 1080p 클립을 CPU로 84초에 렌더링 (실측)" width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="CREDITS.md">📜 출처</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="클립의 다섯 장면: 지구 전체에서 레이캬비크 상공 65km까지, 그다음 라벨" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="클립의 다섯 장면: 지구 전체에서 레이캬비크 상공 65km까지, 그다음 라벨" width="100%"></p>
 
 <p align="center"><img src="assets/demo.gif" alt="렌더링된 레이캬비크 클립 GIF" width="70%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 레이캬비크를 점으로 찍은 평평한 Blue Marble 세계 지도, 처음에 가진 자료예요. 오른쪽은 같은 장소로 `globe_card.py`가 그린 클립의 마지막 프레임이에요(`assets/src/`에 저장된 것이고, 새로 렌더하면 위성 이미지를 먼저 내려받아요). `python analysis/before_after.py`로 만들었어요.
 
@@ -77,11 +77,11 @@ python globe_card.py --lat 64.1466 --lon -21.9426 --country Iceland --region Rey
 - **새 장소는 다운로드가 느려요.** 183.5초(레이캬비크, 9.1MB)와 251.5초(나이로비, 21.4MB), 각 1회, NASA GIBS와 AWS의 Sentinel-2에서 받았어요. 이후에는 캐시를 써요.
 
 <table><tr>
-<td width="50%"><img src="assets/fig1.png" alt="그림 1 고도별 렌더 시간"><br><sub><b>그림 1</b> 카메라 고도별 1080p 프레임당 Earth.render() 시간: 세계 지도만 202ms, 근접 사진 포함 389~412ms.</sub></td>
-<td width="50%"><img src="assets/fig2.png" alt="그림 2 프레임별 렌더 시간"><br><sub><b>그림 2</b> 실제 카메라 곡선을 따라 144프레임 전체의 렌더 시간: 중앙값 295ms, 196~467ms.</sub></td>
+<td width="50%"><img src="assets/fig1.ko.png" alt="그림 1 고도별 렌더 시간"><br><sub><b>그림 1</b> 카메라 고도별 1080p 프레임당 Earth.render() 시간: 세계 지도만 202ms, 근접 사진 포함 389~412ms.</sub></td>
+<td width="50%"><img src="assets/fig2.ko.png" alt="그림 2 프레임별 렌더 시간"><br><sub><b>그림 2</b> 실제 카메라 곡선을 따라 144프레임 전체의 렌더 시간: 중앙값 295ms, 196~467ms.</sub></td>
 </tr><tr>
-<td><img src="assets/fig3.png" alt="그림 3 걸린 시간"><br><sub><b>그림 3</b> 빈 캐시에서 시작한 실제 시간: 다운로드 183.5초 / 251.5초, 렌더 84.4초 / 66.9초. 나이로비 mp4는 19.6MB, 레이캬비크는 12.2MB예요.</sub></td>
-<td><img src="assets/fig4.png" alt="그림 4 다른 장소와 다른 글자"><br><sub><b>그림 4</b> 나이로비(영문 라벨)와 레이캬비크(한글 라벨)의 실제 출력 프레임.</sub></td>
+<td><img src="assets/fig3.ko.png" alt="그림 3 걸린 시간"><br><sub><b>그림 3</b> 빈 캐시에서 시작한 실제 시간: 다운로드 183.5초 / 251.5초, 렌더 84.4초 / 66.9초. 나이로비 mp4는 19.6MB, 레이캬비크는 12.2MB예요.</sub></td>
+<td><img src="assets/fig4.ko.png" alt="그림 4 다른 장소와 다른 글자"><br><sub><b>그림 4</b> 나이로비(영문 라벨)와 레이캬비크(한글 라벨)의 실제 출력 프레임.</sub></td>
 </tr></table>
 
 ## ⚙️ 동작 방식
